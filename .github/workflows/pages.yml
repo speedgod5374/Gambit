@@ -1,4 +1,4 @@
-name: Publish Gambit
+name: Publish ChessMog
 on:
   push:
     branches: [main]
@@ -33,6 +33,37 @@ jobs:
           cp package/Copying.txt site/engine/COPYING.txt
           echo 'Stockfish 18.0.0 Lite from https://www.npmjs.com/package/stockfish/v/18.0.0 — source: https://github.com/nmrugg/stockfish.js/tree/v18.0.0' > site/engine/SOURCE.txt
           touch site/.nojekyll
+      - name: Bundle licensed pieces and opening book
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import urllib.request as http, concurrent.futures as futures, time, json, re
+          def get(url):
+              for i in range(4):
+                  try:
+                      return http.urlopen(url,timeout=25).read()
+                  except Exception:
+                      if i==3: raise
+                      time.sleep(2+i)
+          root=Path('site')
+          def download(path):
+              data=get('https://raw.githubusercontent.com/lichess-org/lila/master/public/'+path)
+              assert b'<svg' in data
+              out=root/path
+              out.parent.mkdir(exist_ok=True,parents=True)
+              out.write_bytes(data)
+          with futures.ThreadPoolExecutor(6) as pool:
+              list(pool.map(download,['piece/'+s+'/'+c+p+'.svg' for s in ['cburnett','merida','chessnut','pirouetti','shapes','rhosgfx'] for c in 'wb' for p in 'KQRBNP']))
+          book={}
+          for eco in 'abcde':
+              rows=get('https://raw.githubusercontent.com/lichess-org/chess-openings/master/'+eco+'.tsv').decode().splitlines()
+              for line in rows[1:]:
+                  code,name,pgn=line.split('\t')[:3]
+                  book[' '.join(re.sub(r'\d+\.','',pgn).split())]=code+' · '+name
+          assert len(book)>1000
+          (root/'openings.json').write_text(json.dumps(book))
+          (root/'piece'/'credits.md').write_bytes(get('https://raw.githubusercontent.com/lichess-org/lila/master/COPYING.md'))
+          PY
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
