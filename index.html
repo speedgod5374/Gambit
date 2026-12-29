@@ -211,19 +211,22 @@ document.onpointercancel=()=>{drag?.el?.remove();drag=null}
 document.onpointerup=e=>{if(!drag)return;let d=drag;document.onpointercancel();let cell=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-i]');if(cell)select(d.el?+cell.dataset.i:d.i)}
 function fish(moves,depth){
 return new Promise((resolve,reject)=>{
-let base='https://unpkg.com/stockfish@18.0.0/src/stockfish-18-lite-single',score=0,mate=0,pv=[]
-let run=token,timeout=setTimeout(()=>fail(),30000)
-function fail(){clearTimeout(timeout);if(run!=token)return;engine?.terminate();engine=null;reject(Error('Stockfish 18 Lite failed to load. Check your connection.'))}
-if(!engine){
-let url=URL.createObjectURL(new Blob(['const originalFetch=self.fetch.bind(self);self.fetch=(u,o)=>originalFetch(String(u).includes(".wasm")?"'+base+'.wasm":u,o);importScripts("'+base+'.js")'],{type:'text/javascript'}))
-engine=new Worker(url+'#'+encodeURIComponent(base+'.wasm'));engine.postMessage('uci')}
-engine.onerror=fail
-engine.onmessage=({data:s})=>{
-if(typeof s!='string')return
-let m=s.match(/score (cp|mate) (-?\d+)/),sign=moves.length%2?-1:1
-if(m){mate=m[1]=='mate'?+m[2]*sign:0;score=mate?Math.sign(mate)*10000:+m[2]*sign;pv=s.split(' pv ')[1]?.split(' ')||[]}
-if(s.startsWith('bestmove')){clearTimeout(timeout);resolve({score,mate,pv,best:s.split(' ')[1]})}}
-engine.postMessage('position startpos'+(moves.length?' moves '+moves.join(' '):''));engine.postMessage('go depth '+depth)
+let score=0,mate=0,pv=[],run=token,timeout,worker
+function fail(message='Stockfish could not start. Try again.'){clearTimeout(timeout);if(worker===engine){worker?.terminate();engine=null}reject(Error(message))}
+function search(){if(run!=token)return fail();worker.postMessage('position startpos'+(moves.length?' moves '+moves.join(' '):''));worker.postMessage('go depth '+depth)}
+let fresh=!engine
+try{worker=engine||new Worker(new URL('./engine/stockfish-18-lite-single.js',location.href));engine=worker}catch(e){return fail(e.message)}
+timeout=setTimeout(()=>fail('Stockfish timed out. Try again.'),60000)
+worker.onerror=()=>fail()
+worker.onmessage=({data})=>{
+ for(let s of String(data).split('\n')){
+ if(s==='uciok'){worker.postMessage('isready');continue}
+ if(s==='readyok'){search();continue}
+ let m=s.match(/score (cp|mate) (-?\d+)/),sign=moves.length%2?-1:1
+ if(m){mate=m[1]=='mate'?+m[2]*sign:0;score=m[1]=='mate'?(mate===0?0:Math.sign(mate)*10000):+m[2]*sign;pv=s.split(' pv ')[1]?.trim().split(' ')||[]}
+ if(s.startsWith('bestmove')){clearTimeout(timeout);resolve({score,mate,pv,best:s.split(' ')[1]})}
+ }}
+if(fresh)worker.postMessage('uci');else search()
 })}
 async function bot(){
 if(room.mode!='bot'||game.g.t==room.me||room.result)return
