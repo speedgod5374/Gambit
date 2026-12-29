@@ -15,17 +15,17 @@ nav{position:fixed;bottom:calc(19px + env(safe-area-inset-bottom));left:50%;tran
 
 /* Responsive layout and glass controls */
 body{isolation:isolate}
-nav.glass{width:max-content;max-width:calc(100% - 24px);justify-content:center;white-space:nowrap}
+nav.glass{position:fixed;width:max-content;max-width:calc(100% - 24px);justify-content:center;white-space:nowrap}
 .empty>svg{width:76px;height:76px}.empty button svg{width:17px;height:17px}.empty>div{min-width:0}
 .recent{min-height:0}.dashboard{align-items:stretch}
 .history button>div:first-child{min-width:0;flex:1}.history button>div:first-child>div{min-width:0;overflow-wrap:anywhere}.history button>div:last-child{text-align:right;flex-shrink:0}
-.arena{align-items:start}.arena aside{margin-top:0;overscroll-behavior:contain}
+.arena{align-items:start}.board-review-controls{display:none}.arena aside{margin-top:0;overscroll-behavior:contain}
 #board{width:100%;height:auto;align-self:start;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr))}
 .boardwrap{min-width:0}.meter{flex:0 0 12px}.cell{min-width:0;min-height:0}
 .person>div{min-width:0}.taken{max-width:100%;flex-wrap:wrap;min-height:17px}.taken img{margin-right:-4px}
-@media(min-width:901px){.arena{grid-template-columns:minmax(0,min(54vw,calc(100svh - 270px),680px)) minmax(320px,415px);gap:clamp(20px,3.5vw,52px)}.arena aside{max-height:calc(100svh - 192px)}}
-@media(min-width:901px) and (max-height:790px){.arena{grid-template-columns:minmax(0,min(54vw,max(315px,100svh - 206px))) minmax(310px,415px)}.arena aside{max-height:calc(100svh - 138px)}.bar{height:43px}}
-@media(max-width:900px){nav.glass{width:min(92vw,420px);max-width:none}body[data-view=analysis] .tools{display:flex}.empty>svg{width:51px;height:51px}.arena .tools button{min-height:40px}.controls{position:static;background:transparent}.history button>div:last-child{max-width:40%}.arena aside{overscroll-behavior:auto}}
+@media(min-width:901px){.arena{grid-template-columns:minmax(0,min(54vw,calc(100svh - 330px),680px)) minmax(320px,415px);gap:clamp(20px,3.5vw,52px)}.arena aside{max-height:calc(100svh - 192px)}}
+@media(min-width:901px) and (max-height:790px){.arena{grid-template-columns:minmax(0,min(54vw,max(270px,100svh - 270px))) minmax(310px,415px)}.arena aside{max-height:calc(100svh - 138px)}.bar{height:43px}}
+@media(max-width:900px){nav.glass{width:min(92vw,420px);max-width:none}body[data-view=analysis] .tools{display:flex}.board-review-controls{display:flex;gap:6px;margin:3px 0}.board-review-controls button{flex:1;min-height:40px;padding:6px 8px}.board-review-controls svg{width:18px;height:18px}.empty>svg{width:51px;height:51px}.arena .tools button{min-height:40px}.controls{position:static;background:transparent}.history button>div:last-child{max-width:40%}.arena aside{overscroll-behavior:auto}}
 @media(max-width:540px){.meter{flex-basis:8px}.hero h1{font-size:clamp(32px,10vw,39px)}.modes button{gap:6px}.modes button span,.modes small{line-height:1.2}.person strong{max-width:clamp(100px,43vw,200px)}.taken img{width:15px;height:15px}.pieces img{width:25px;height:25px}.grid button{gap:5px}.grid img,.grid button>svg{width:21px;height:21px}.arena .bar{min-height:42px;height:auto;padding:6px 0}.arena .tools{margin:2px 0}nav button{min-height:48px}}
 @media(max-width:360px){.glass{padding:14px}.hero{padding:6%}.history .avatar{display:none}.pieces img{width:22px;height:22px}.tools button{font-size:12px}.modes button{padding:12px}.modes small{font-size:11px}}
 </style></head><body><header id="header"></header><main id="main"></main><nav class="glass" id="nav"></nav><dialog id="modal"></dialog><div id="toast" class="notice" role="status" hidden></div><script>
@@ -430,7 +430,7 @@ $('nav').innerHTML=[['home','Home'],['play','Play'],['review','Review'],['style'
 if(view=='home')return $('main').innerHTML=home()
 if(view=='review')return $('main').innerHTML='<div class="glass library">'+historyWidget(true)+'</div>'
 let tools=btn('flip',icon('flip'),'flat','Flip board')+btn('sound',icon(pref.sound?'sound':'mute'),'flat','Sound')+btn('pen',icon('pen')+' Draw',pen?'chosen':'flat','Draw arrows or highlight squares')+btn('clear',icon('erase'),'flat','Clear markings')
-$('main').innerHTML=`<div class="arena"><section><div id="topbar" class="bar"></div><div class="boardwrap">${view=='analysis'?'<div id="meter"></div>':''}<div id="board"></div></div><div id="bottom" class="bar"></div><div class="line tools">${tools}</div></section><aside id="panel" class="glass">${live?livePanel():view=='play'?menu():view=='style'?'<h1>Customize</h1>'+styleMenu():''}</aside></div>`
+$('main').innerHTML=`<div class="arena"><section><div id="topbar" class="bar"></div><div class="boardwrap">${view=='analysis'?'<div id="meter"></div>':''}<div id="board"></div></div><div id="bottom" class="bar"></div><div class="line tools">${tools}</div>${view=='analysis'?'<div class="board-review-controls">'+btn('first',icon('first'),'','First position')+btn('back',icon('back'),'','Previous position')+btn('next',icon('next'),'','Next position')+btn('end',icon('end'),'','Final position')+'</div>':''}</section><aside id="panel" class="glass">${live?livePanel():view=='play'?menu():view=='style'?'<h1>Customize</h1>'+styleMenu():''}</aside></div>`
 draw()
 if(view=='analysis'){if(attempt)showRetry();else stats()}
 if(live&&$('moves'))$('moves').scrollTop=$('moves').scrollHeight}
