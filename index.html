@@ -28,6 +28,58 @@ nav.glass{position:fixed;width:max-content;max-width:calc(100% - 24px);justify-c
 @media(max-width:900px){nav.glass{width:min(92vw,420px);max-width:none}body[data-view=analysis] .tools{display:flex}.board-review-controls{display:flex;gap:6px;margin:3px 0}.board-review-controls button{flex:1;min-height:40px;padding:6px 8px}.board-review-controls svg{width:18px;height:18px}.empty>svg{width:51px;height:51px}.arena .tools button{min-height:40px}.controls{position:static;background:transparent}.history button>div:last-child{max-width:40%}.arena aside{overscroll-behavior:auto}}
 @media(max-width:540px){.meter{flex-basis:8px}.hero h1{font-size:clamp(32px,10vw,39px)}.modes button{gap:6px}.modes button span,.modes small{line-height:1.2}.person strong{max-width:clamp(100px,43vw,200px)}.taken img{width:15px;height:15px}.pieces img{width:25px;height:25px}.grid button{gap:5px}.grid img,.grid button>svg{width:21px;height:21px}.arena .bar{min-height:42px;height:auto;padding:6px 0}.arena .tools{margin:2px 0}nav button{min-height:48px}}
 @media(max-width:360px){.glass{padding:14px}.hero{padding:6%}.history .avatar{display:none}.pieces img{width:22px;height:22px}.tools button{font-size:12px}.modes button{padding:12px}.modes small{font-size:11px}}
+
+/* Solar Glass sidebar. Keep the same navigation and profile on every screen. */
+nav.glass .side-brand,nav.glass .side-profile{display:none}
+.nav-links{display:flex;align-items:stretch;gap:0;width:100%}
+.nav-links>button{min-width:0}
+@media(min-width:901px){
+ body{--side-width:212px;--side-gap:18px;padding:28px 28px 36px calc(var(--side-width) + var(--side-gap)*2 + 10px)}
+ header#header{display:none}
+ main{max-width:1180px;margin-inline:auto;min-width:0}
+ nav.glass{position:fixed;left:var(--side-gap);top:var(--side-gap);bottom:var(--side-gap);transform:none;width:var(--side-width);max-width:none;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:24px;border-radius:28px!important;padding:18px 12px!important;background:linear-gradient(154deg,#ffffff1c,#ffffff06 48%,#ff9a6515),#2a173cc7!important;box-shadow:inset 0 1px 1px #ffe6f044,0 18px 50px #190b2c66!important;overflow:auto;scrollbar-width:thin}
+ nav.glass .side-brand,nav.glass .side-profile{display:flex;width:100%}
+ nav.glass .side-brand{padding:8px 4px 17px;align-items:center;justify-content:flex-start;border-radius:14px;font-size:25px;letter-spacing:-1.45px;font-weight:750;color:#fff;gap:0}
+ nav.glass .side-brand img{width:32px;height:32px;margin-right:6px}
+ nav.glass .nav-links{display:flex;flex-direction:column;gap:7px}
+ nav.glass .nav-links>button{justify-content:flex-start;gap:12px;padding:13px 13px;border:1px solid transparent;border-radius:15px;font-size:14px;font-weight:550;color:#f5e0f0d9;min-height:49px;white-space:nowrap;transition:background .18s,box-shadow .18s,transform .18s}
+ nav.glass .nav-links>button svg{width:21px;height:21px}
+ nav.glass .nav-links>button:hover{background:#ffffff13;color:white}
+ nav.glass .nav-links>button.active{color:#fff;border-color:#ffc19f60;background:linear-gradient(115deg,#fba17c8e,#ff6d6270);box-shadow:inset 0 1px 1px #ffffff3b,0 5px 18px #f46b5638}
+ nav.glass .side-profile{margin-top:auto;padding:12px 6px 5px;border-radius:14px;justify-content:flex-start;min-height:54px;gap:9px;color:#fff;border-top:1px solid #ffffff20;font-size:14px}
+ nav.glass .side-profile .avatar{flex:0 0 34px;width:34px;height:34px}
+ nav.glass .side-profile span+span{max-width:114px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+ .dashboard{margin-top:0;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:18px}
+ .hero h1{font-size:clamp(36px,4vw,56px)}
+ .arena{grid-template-columns:minmax(0,1.52fr) minmax(280px,1fr);gap:clamp(18px,2.3vw,36px);align-items:start}
+ .arena section{width:min(100%,calc(100svh - 165px),680px);justify-self:center}
+ .arena aside{width:100%;max-width:460px;max-height:calc(100svh - 64px);justify-self:center}
+ .arena .bar{height:53px}
+ .library{margin:0 auto}
+}
+@media(min-width:901px) and (max-width:1199px){
+ body{--side-width:76px;--side-gap:13px;padding:22px 20px 30px calc(var(--side-width) + var(--side-gap)*2 + 8px)}
+ nav.glass{padding:12px 8px!important;border-radius:24px!important;gap:20px}
+ nav.glass .side-brand,nav.glass .side-profile,nav.glass .nav-links>button{justify-content:center;padding:10px 0;min-width:0}
+ nav.glass .side-brand img{width:34px;height:34px;margin:0}
+ nav.glass .side-brand .brand-text,nav.glass .side-profile span+span,nav.glass .nav-links .nav-text{display:none}
+ nav.glass .nav-links>button svg{width:23px;height:23px}
+ .dashboard{gap:14px}
+ .column{gap:14px}
+ .dashboard .glass:not(.hero){padding:17px}
+ .dashboard .empty>svg{width:48px;height:48px}
+}
+@media(min-width:901px) and (max-height:720px){
+ body{padding-top:18px}
+ nav.glass{gap:14px}
+ .arena section{width:min(100%,calc(100svh - 145px),680px)}
+ .arena .bar{height:43px}
+ .arena aside{max-height:calc(100svh - 38px)}
+}
+@media(max-width:900px){
+ nav.glass .nav-links{width:100%;gap:0}
+ nav.glass .nav-links>button{flex:1;min-width:0}
+}
 </style></head><body><header id="header"></header><main id="main"></main><nav class="glass" id="nav"></nav><dialog id="modal"></dialog><div id="toast" class="notice" role="status" hidden></div><script>
 
 const R=(function rules(){
@@ -511,7 +563,9 @@ function render(){
 let live=view=='live',active=live?'play':view=='analysis'?'review':view
 document.body.dataset.view=view
 $('header').innerHTML=btn('home',piece('N',0)+'chessmog<b>.</b>','brand','ChessMog home')+btn('profile',`<span class="avatar">${esc(pref.name[0].toUpperCase())}</span><span>${esc(pref.name)}</span>`,'profile','Profile')
-$('nav').innerHTML=[['home','Home'],['play','Play'],['review','Review'],['style','Customize']].map(([k,n])=>btn(k,tag(k,n),active===k?'active':'')).join('')
+$('nav').innerHTML=btn('home',piece('N',0)+'<span class="brand-text">chessmog<b>.</b></span>','brand side-brand','ChessMog home')+
+'<div class="nav-links">'+[['home','Home'],['play','Play'],['review','Review'],['style','Customize']].map(([k,n])=>btn(k,icon(k)+'<span class="nav-text">'+n+'</span>',active===k?'active':'',n).replace('<button','<button'+(active===k?' aria-current="page"':''))).join('')+'</div>'+
+btn('profile',`<span class="avatar">${esc(pref.name[0].toUpperCase())}</span><span>${esc(pref.name)}</span>`,'profile side-profile','Profile')
 if(view=='home')return $('main').innerHTML=home()
 if(view=='review')return $('main').innerHTML='<div class="glass library">'+historyWidget(true)+'</div>'
 let tools=btn('flip',icon('flip'),'flat','Flip board')+btn('sound',icon(pref.sound?'sound':'mute'),'flat','Sound')+btn('pen',icon('pen')+' Draw',pen?'chosen':'flat','Draw arrows or highlight squares')+btn('clear',icon('erase'),'flat','Clear markings')
