@@ -133,6 +133,55 @@ button.rv-count:hover{border-color:#ffffff33;background:#ffffff16}
 @media(max-width:900px){body[data-view=analysis] #panel{padding:16px}.rv-player strong{font-size:29px}.rv-graph .graph{height:80px}.rv-detail .controls{position:static;background:none}.rv-detail .moves{max-height:240px}}
 @media(max-width:360px){.rv-breakdown{grid-template-columns:minmax(0,1fr) 45px 45px}.rv-player{padding:9px}.rv-player strong{font-size:24px}}
 .analysis h3 .move-badge{width:28px;height:28px}.rv-grade{gap:9px}.rv-grade .move-badge,.moves .move-badge{filter:drop-shadow(0 1px 1px #160b2633)}
+/* Solar Glass finish */
+:root{--muted:#f3dfefda;--thin:1px solid #ffedf32e;--r:26px}
+body:after{background:radial-gradient(ellipse 38% 58% at 52% 115%,#ff822b77,transparent),radial-gradient(ellipse 46% 42% at 68% 6%,#a753fa49,transparent),linear-gradient(135deg,transparent 30%,#ff989313 49%,transparent 65%)}
+.glass:not(.hero),nav.glass,dialog{background:radial-gradient(ellipse at 0 0,#fff3,transparent 53%),linear-gradient(142deg,#ffffff10,#ffffff03 53%,#ffb5a412),#29152f68;border:1px solid #ffe7ef36;border-top-color:#fff7;border-left-color:#fff4;box-shadow:inset 0 1px 1px #ffffff26,inset 0 -2px 4px #ffb69a12,0 14px 42px #13052035,0 2px 5px #15052120;backdrop-filter:blur(25px) saturate(155%);-webkit-backdrop-filter:blur(25px) saturate(155%)}
+dialog,nav.glass{background-color:#261331bc}
+.hero{box-shadow:inset 0 1px 2px #fff7,inset 0 -3px 9px #ffda9b25,0 15px 40px #42092b42}
+.modes button.glass{padding:clamp(16px,1.6vw,24px);line-height:1.15}
+.modes button.glass:first-child{background-image:linear-gradient(135deg,#ff90694a,#ff998312 68%)}
+.modes button.glass:last-child{background-image:linear-gradient(135deg,#ae80ff5e,#9255e515 68%)}
+.modes button svg:first-child,.mode .art{display:grid;place-items:center;width:42px;height:42px;padding:8px;border-radius:14px;background:#fff1;border:var(--thin);color:#ffe2ca;flex:none}
+.modes button small,.mode small{margin-top:4px;font-weight:450;letter-spacing:0}
+button:focus-visible,summary:focus-visible{outline:3px solid #ffcf99;outline-offset:2px}
+#board{box-shadow:0 0 0 1px #fffc,0 0 0 5px #ffffff0c,0 14px 36px #14081e59;--size:97%}
+#board[data-set=merida],#board[data-set=chessnut]{--size:95%}
+#board[data-set=shapes]{--size:90%}
+#board[data-set=pirouetti]{--size:98%}
+#board .cell>img{width:var(--size);height:var(--size);object-fit:contain;inset:0;margin:auto;filter:drop-shadow(0 1px .7px #24152030)}
+#board .cell em{font-size:clamp(8px,1.65vmin,13px);line-height:1}
+.arena .bar{padding-inline:3px}
+.arena .tools{width:fit-content;margin:5px auto;gap:4px;border-radius:18px;padding:3px;background:#21102b52;border:var(--thin)}
+.arena .tools button{min-width:38px;min-height:34px;border-radius:13px}
+.arena .tools svg{width:19px;height:19px}
+#panel .grid,.themes{gap:7px}
+#panel .grid button,.themes button{border-radius:13px;min-height:42px;line-height:1.25}
+#panel .mode{padding:10px 12px;line-height:1.15}
+.mode .radio{flex:none}
+.mode .art{padding:0}
+.grid .chosen,.stack .chosen{background:linear-gradient(120deg,#ff906844,#ffa88418);border-color:#ffbb90;box-shadow:inset 0 1px 1px #fff2}
+.themes .swatch{width:90%;height:46px;box-shadow:0 1px 4px #100a193d}
+.pieces .line{gap:0}.pieces .line img{width:34px;height:34px}
+.rv-grade{min-height:31px}.rv-breakdown{font-variant-numeric:tabular-nums}
+.rv-player small,.rv-progress,.rv-method,.rv-breakdown-heading{font-size:12px}
+.rv-player-label{font-size:14px}.rv-player .rv-rating{font-size:21px}
+.rv-detail .analysis{border:var(--thin);background:#1b0d2859}
+.rv-detail .analysis p{font-size:14px;line-height:1.5}
+.rv-detail .moves button{min-height:39px}
+.rv-detail .moves{row-gap:0}
+@media(max-width:540px){
+ .modes button.glass{height:132px;font-size:16px;padding:14px}
+ .modes button.glass svg:first-child{width:36px;height:36px;padding:6px;border-radius:12px}
+ .modes button small{font-size:12px}
+ .arena .tools button,.board-review-controls button{min-height:40px;min-width:42px}
+ .pieces .line img{width:28px;height:28px}
+ .history button{gap:6px;font-size:13px}.history button small{font-size:11px}
+ .rv-count,.rv-grade{min-height:36px}.rv-player{padding:10px}
+ #panel .grid button{font-size:13px;gap:4px}
+ .rv-detail .moves button{padding:6px;gap:3px}
+}
+@media(max-width:370px){.modes button.glass{padding:12px;font-size:15px}.modes button small{font-size:11px}.rv-player small{font-size:11px}}
 </style></head><body><header id="header"></header><main id="main"></main><nav class="glass" id="nav"></nav><dialog id="modal"></dialog><div id="toast" class="notice" role="status" hidden></div><script>
 
 const R=(function rules(){
@@ -189,6 +238,7 @@ return {g,states,names,result}}
 return {legal,initial,next,notation,replay,check,opp,sq,idx}})(),$=id=>document.getElementById(id);
 (function client(){
 const paths={play:'M5 3l16 9-16 9z',review:'M4 20V10m8 10V4m8 16v-7',style:'M3 7h5m4 0h9M3 17h10m4 0h4M12 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0m5 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0',flip:'M3 9a9 9 0 0 1 15-4l3 3m0-6v6h-6M21 15a9 9 0 0 1-15 4l-3-3m0 6v-6h6',sound:'M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14',mute:'M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6',friend:'M3 3l4 1 13 14-2 2L4 7zM14 19l5-5M21 21l-2-2M15 9l5-5 1-1-1 4-4 4M9 15l-6 6M5 14l5 5',bot:'M5 7h14q3 0 3 3v7q0 3-3 3H5q-3 0-3-3v-7q0-3 3-3M12 7V3m-1 0h2M8 12v3m8-3v3M0 12v3m24-3v3',local:'M2 20v-2q0-5 6-5t6 5v2M12 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M16 4q6 3 0 7m1 3q5 0 5 6',arrow:'M4 12h16m-7-7 7 7-7 7',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',shuffle:'M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3',close:'M6 6l12 12M18 6 6 18',back:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',first:'M17 5l-7 7 7 7M5 5v14',end:'M7 5l7 7-7 7M19 5v14'}
+Object.assign(paths,{bot:'M8 6h8a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-6a4 4 0 0 1 4-4ZM12 6V3h-2M2 12v3m20-3v3M9 11v2m6-2v2m-5 3h4',style:'M3 7h3m6 0h9M3 17h9m6 0h3M12 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0M18 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0',play:'M6 5.2Q6 3 8 4.2l12 7q1.4.8 0 1.6l-12 7Q6 21 6 18.8Z'})
 function icon(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'}
 let sets=['cburnett','merida','chessnut','pirouetti','shapes','rhosgfx'],themes={Grove:['#eeefdb','#79966f'],Ocean:['#dce9ec','#6286a0'],Walnut:['#f5dfbe','#b17e5b'],Iris:['#eee8fa','#9383b3'],Slate:['#e4e5e6','#777f89'],Rose:['#ffe6db','#be8279']}
 let pref={set:0,theme:'Grove',name:'Guest',sound:true,coords:true,reviewRating:1400,...JSON.parse(localStorage.gambitPrefs||'{}')},games=JSON.parse(localStorage.gambitGames||'[]'),key=localStorage.gambitID||=crypto.randomUUID()
@@ -199,7 +249,7 @@ function dialog(title,body){$('modal').innerHTML='<div class=row><h2>'+title+'</
 function tone(){if(!pref.sound||!ctx)return;let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=380;o.frequency.exponentialRampToValueAtTime(90,ctx.currentTime+.085);g.gain.value=.18;g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.1);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.11)}
 
 
-Object.assign(paths,{home:'M3 10l9-7 9 7v10H15v-7H9v7H3Z',review:'M3 3v18h18M7 15l4-5 4 3 6-8',friend:'M2 20v-2q0-5 7-5t7 5v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M20 6v6m-3-3h6',pen:'M4 20L5 15 17 3l4 4-12 12ZM14 6l4 4',erase:'M4 15L14 4l7 7-9 10H9ZM9 10l7 7M11 21H22',download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',share:'M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2',history:'M3 10a9 9 0 1 1 2 8M3 4v6h6M12 7v6l3 2',rank:'M3 19l6-7 4 3 8-11M15 4h6v6'})
+Object.assign(paths,{home:'M3 11q0-1 .8-1.6l7-6q1.2-1 2.4 0l7 6q.8.6.8 1.6v8q0 2-2 2h-4v-7H9v7H5q-2 0-2-2Z',review:'M3 3v18h18M7 15l4-5 4 3 6-8',friend:'M2 20v-2q0-5 7-5t7 5v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M20 6v6m-3-3h6',pen:'M4 20L5 15 17 3l4 4-12 12ZM14 6l4 4',erase:'M4 15L14 4l7 7-9 10H9ZM9 10l7 7M11 21H22',download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',share:'M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2',history:'M3 10a9 9 0 1 1 2 8M3 4v6h6M12 7v6l3 2',rank:'M3 19l6-7 4 3 8-11M15 4h6v6'})
 let inc=0,pre=null,marks=[],pen=false,attempt=false,showBest=true,down=false,offers={},reconnectTimer,evalPos=[],book={},bookReady=false,round=0,busy=false,drag=null,previous=null,oldPly=0
 const labels=['Classic','Merida','Chessnut','Pirouetti','Shapes','Rhos'],colors={w:'White',b:'Black'}
 const piece=(p,set=pref.set)=>p?`<img draggable="false" alt="" src="./piece/${sets[set]||sets[0]}/${p===p.toUpperCase()?'w':'b'}${p.toUpperCase()}.svg">`:''
@@ -255,7 +305,7 @@ return view=='live'&&room.mode!='local'&&g.t!=room.me?{...g,t:room.me,ep:-1}:g}
 function draw(){
 if(!$('board'))return
 let g=game.states[ply],ls=sel<0?[]:R.legal(selectable()).filter(m=>m.i==sel),u=room?.moves[ply-1]||'',danger=R.check(g),[l,d]=themes[pref.theme]||themes.Grove
-let board=$('board');board.style.setProperty('--light',l);board.style.setProperty('--dark',d)
+let board=$('board');board.dataset.set=sets[pref.set];board.style.setProperty('--light',l);board.style.setProperty('--dark',d)
 board.innerHTML=Array.from({length:64},(_,n)=>{
 let i=flip?63-n:n,p=g.b[i],s=R.sq(i),cls=['cell',(n%8+(n>>3))%2?'dark':'',u.includes(s)?'last':'',sel==i?'sel':'',danger&&p==(g.t=='w'?'K':'k')?'danger':'',ls.some(m=>m.j==i)?p?'cap':'dot':'',marks.some(([x,y])=>x==i&&y==i)?'mark':'',pre?.includes(s)?'pre':''].join(' ')
 return `<button data-i="${i}" aria-label="${s} ${p}" class="${cls}">${piece(p)}${pref.coords?(n%8?'':'<em>'+s[1]+'</em>')+(n<56?'':'<em class="f">'+s[0]+'</em>'):''}${view=='analysis'&&!attempt&&u.slice(2,4)==s?badge(evalPos[ply]?.grade):''}</button>`}).join('')+arrows()
@@ -602,10 +652,10 @@ function stats(){
 if(view!='analysis'||attempt||!$('panel'))return
 let n=room.moves.length,count=evalPos.filter(Boolean).length,done=count===n&&results.length===n+1,a=evalPos[ply]?.played||results[ply],x=i=>5+290*i/(n||1),y=r=>68-64*expected(r.score),points=results.map((r,i)=>x(i)+','+y(evalPos[i]?.played||r)).join(' '),key=evalPos.map((v,i)=>v?.key?i:0).filter(Boolean),p=$('panel'),scroll=p.scrollTop,open=p.querySelector('details')?.open,top=$('moves')?.scrollTop
 let openingName=evalPos.filter(v=>v?.name).at(-1)?.name
-let graph=`<div class="rv-graph"><div class="row"><span>Evaluation · ${ply?'Move '+Math.ceil(ply/2)+(ply%2?'w':'b'):'Start'}</span><b class="eval">${scoreText(a)}</b></div><svg class="graph" id="graph" viewBox="0 0 300 72" preserveAspectRatio="none" role="img" aria-label="Evaluation graph; select a position"><rect width="300" height="72" fill="#231431"/>${points?`<path fill="#ffe6d0" fill-opacity=".87" d="M5 72 L${points} L${x(Math.max(0,results.length-1))} 72Z"/><polyline points="${points}" fill="none" stroke="#ffbd98" stroke-width="1.6"/>`:''}<path stroke="#bda8c8" stroke-opacity=".7" stroke-dasharray="3 3" d="M0 36H300"/><path d="M${x(ply)} 0v72" stroke="#ff805c" stroke-width="2"/>${results.map((r,i)=>`<circle cx="${x(i)}" cy="${y(evalPos[i]?.played||r)}" r="${evalPos[i]?.key?3.6:1.5}" fill="${badges[evalPos[i]?.grade]?.[0]||'#ffa981'}"/>`).join('')}</svg><div class="row"><span>Start</span><span>Move ${Math.ceil(n/2)}</span></div></div>`
+let graph=`<div class="rv-graph"><div class="row"><span>Evaluation · ${ply?'Move '+Math.ceil(ply/2)+(ply%2?' · White':' · Black'):'Start'}</span><b class="eval">${scoreText(a)}</b></div><svg class="graph" id="graph" viewBox="0 0 300 72" preserveAspectRatio="none" role="img" aria-label="Evaluation graph; select a position"><rect width="300" height="72" fill="#231431"/>${points?`<path fill="#ffe6d0" fill-opacity=".87" d="M5 72 L${points} L${x(Math.max(0,results.length-1))} 72Z"/><polyline points="${points}" fill="none" stroke="#ffbd98" stroke-width="1.6"/>`:''}<path stroke="#bda8c8" stroke-opacity=".7" stroke-dasharray="3 3" d="M0 36H300"/><path d="M${x(ply)} 0v72" stroke="#ff805c" stroke-width="2"/>${results.map((r,i)=>`<circle cx="${x(i)}" cy="${y(evalPos[i]?.played||r)}" r="${evalPos[i]?.key?3.6:1.5}" fill="${badges[evalPos[i]?.grade]?.[0]||'#ffa981'}"/>`).join('')}</svg><div class="row"><span>Start</span><span>Move ${Math.ceil(n/2)}</span></div></div>`
 let controls=`<div class="row controls">${['first','back','next','end'].map((k,i)=>btn(k,icon(k),'',['Start','Previous move','Next move','End'][i])).join('')}</div>`
 let summary=`<div class="rv-comparison">${['w','b'].map(c=>reviewPlayer(c,done)).join('')}</div>${done&&['w','b'].some(c=>performanceEstimate(c).value===null)?'<p class="rv-rating-note">Game rating requires at least 8 eligible moves per player.</p>':''}${btn('guided',key.length?'Review key moves '+icon('arrow'):'Explore moves '+icon('arrow'),'cta rv-main-action')}${reviewBreakdown()}<details class="rv-method" ${open?'open':''}><summary>How estimates work</summary><p>Game rating is a rough single-game performance estimate relative to the selected baseline (${reviewRating()}). It uses Stockfish expected-score loss, excludes book moves, forced moves and overwhelmingly decided positions, and requires at least 8 eligible moves per player. It is not calibrated to Elo or Chess.com ratings. Accuracy uses ChessMog’s own average move-quality model.</p><p>White: ${performanceEstimate('w').n} · Black: ${performanceEstimate('b').n} eligible moves. Critical moves are verified at depth ${VERIFY_DEPTH}; other moves use depth ${BASE_DEPTH}.</p><p><a class="link" href="https://github.com/nmrugg/stockfish.js">Stockfish 18 Lite · GPLv3</a></p></details>`
-let detail=`<div class="rv-detail">${controls}<div class="analysis">${insight()}</div>${key.length?`<div class="row sub">${btn('mist:-1','‹ Previous','pill')}<small>${key.length} key moves</small>${btn('mist:1','Next ›','pill')}</div>`:''}<div class="rv-move-label">Move history</div>${moves()}</div>`
+let detail=`<div class="rv-detail">${controls}<div class="analysis">${insight()}</div>${key.length?`<div class="row sub">${btn('mist:-1','‹ Previous','pill')}<small>${key.length} key move${key.length===1?'':'s'}</small>${btn('mist:1','Next ›','pill')}</div>`:''}<div class="rv-move-label">Move history</div>${moves()}</div>`
 p.innerHTML=`<div class="rv-head"><h2>Game review</h2>${btn('export',icon('download')+' PGN','pill')}</div><p class="rv-outcome">${esc(outcome(room))}${openingName?' · '+esc(openingName):''}</p><div class="rv-progress"><span>${done?'Analysis complete':count+' / '+n+' moves analyzed'}</span><span class="rv-progress-track"><i style="width:${n?count/n*100:0}%"></i></span></div><div class="rv-tabs" role="group" aria-label="Review view">${btn('reviewtab:overview','Overview',chosen(reviewTab==='overview')).replace('<button','<button aria-pressed="'+(reviewTab==='overview')+'"')}${btn('reviewtab:moves','Move analysis',chosen(reviewTab==='moves')).replace('<button','<button aria-pressed="'+(reviewTab==='moves')+'"')}</div>${graph}${err?`<p>${esc(err)}</p>`+btn('analyze','Retry analysis','wide'):''}${reviewTab==='overview'?summary:detail}<div class="rv-foot">${btn('review','All games','flat')}${btn('rating','Skill baseline · '+reviewRating(),'flat')}</div>`
 $('graph').onclick=e=>jump(Math.round(((e.clientX-e.currentTarget.getBoundingClientRect().left)/e.currentTarget.clientWidth*300-5)*n/290))
 if($('moves'))$('moves').scrollTop=top??Math.max(0,(Math.ceil(ply/2)-2)*39);p.scrollTop=scroll;draw()}
