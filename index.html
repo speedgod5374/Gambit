@@ -80,6 +80,58 @@ nav.glass .side-brand,nav.glass .side-profile{display:none}
  nav.glass .nav-links{width:100%;gap:0}
  nav.glass .nav-links>button{flex:1;min-width:0}
 }
+
+/* Game review workspace — Solar Glass editorial summary and guided move analysis */
+body[data-view=analysis] #panel {padding:19px;display:flex;flex-direction:column;gap:0;}
+.rv-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rv-head h2{font-size:24px;letter-spacing:-.9px;margin:0}
+.rv-head .pill{padding:7px 10px;font-size:12px}
+.rv-outcome{font-size:12px;color:var(--muted);margin:5px 0 13px;line-height:1.4}
+.rv-progress{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);margin-bottom:10px}
+.rv-progress-track{flex:1;height:4px;background:#ffffff17;border-radius:6px;overflow:hidden}
+.rv-progress-track i{display:block;height:100%;background:linear-gradient(90deg,#ff8562,#f5bd91);border-radius:6px;transition:width .2s}
+.rv-tabs{background:#170c2759;padding:4px;border:1px solid #ffffff18;border-radius:13px;display:flex;gap:4px;margin:0 0 12px}
+.rv-tabs button{flex:1;padding:8px 6px;font-size:13px;line-height:1.2;color:var(--muted);border:1px solid transparent;background:transparent;border-radius:9px}
+.rv-tabs button.chosen{color:#fff;background:linear-gradient(115deg,#ff916447,#b679ed35);border-color:#ffffff37;box-shadow:0 2px 10px #1b0c2430}
+.rv-graph{border:1px solid #ffffff22;border-radius:13px;background:#1c102c66;padding:9px 10px 5px;margin-bottom:12px}
+.rv-graph .row{font-size:11px;line-height:1.2;color:var(--muted);margin:0}
+.rv-graph .eval{font-size:14px;color:#ffcbac;font-variant-numeric:tabular-nums}
+.rv-graph .graph{height:72px;margin:6px 0 4px;border-radius:7px}
+.rv-comparison{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:10px}
+.rv-player{padding:11px 12px;border:1px solid #ffffff22;border-radius:15px;background:linear-gradient(150deg,#ffffff12,#ffffff04);min-width:0}
+.rv-player:first-child{background:linear-gradient(145deg,#ffb78824,#ffffff06)}
+.rv-player-label{display:flex;align-items:center;gap:7px;min-width:0;font-size:12px;font-weight:650}
+.rv-player-label img{width:24px;height:24px;flex-shrink:0;object-fit:contain}
+.rv-player-label span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-player small{display:block;font-size:10px;color:var(--muted);margin-top:8px;line-height:1.15}
+.rv-player strong{display:block;font-size:clamp(24px,2.3vw,32px);line-height:1.1;letter-spacing:-1.2px;font-variant-numeric:tabular-nums;margin:3px 0 5px}
+.rv-player .rv-rating{font-size:22px;letter-spacing:-.5px;color:#ffcaab}
+.rv-player .rv-accuracy-track{height:3px;border-radius:4px;overflow:hidden;background:#ffffff16}
+.rv-player .rv-accuracy-track i{display:block;height:100%;background:linear-gradient(90deg,#ff7d62,#ffcc98);border-radius:4px}
+.rv-player:nth-child(2) .rv-accuracy-track i{background:linear-gradient(90deg,#9672e2,#cfafff)}
+.rv-rating-note{font-size:11px;color:var(--muted);margin:0 0 7px;line-height:1.35}
+.rv-breakdown{display:grid;grid-template-columns:minmax(0,1fr) 54px 54px;align-items:center;gap:0 4px;margin:5px 0 11px}
+.rv-breakdown-heading{font-size:11px;color:var(--muted);padding:4px 0 6px}
+.rv-breakdown-heading:not(:first-child){text-align:center}
+.rv-grade{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;min-height:28px;border-bottom:1px solid #ffffff0a}
+.rv-grade .badge{width:19px;height:19px;flex-shrink:0}
+.rv-count{padding:3px 2px;min-height:27px;border-radius:7px;background:transparent;border:1px solid transparent;font-size:13px;color:#fff;font-variant-numeric:tabular-nums;font-weight:650;line-height:1.1;text-align:center}
+.rv-count:not(button){opacity:.33}
+button.rv-count:hover{border-color:#ffffff33;background:#ffffff16}
+.rv-method{font-size:11px;color:var(--muted);line-height:1.35;margin-top:6px}
+.rv-method summary{cursor:pointer;padding:6px 0;font-weight:550}
+.rv-method p{margin:7px 0}
+.rv-main-action{width:100%;min-height:42px;margin:4px 0 0}
+.rv-foot{display:flex;gap:8px;margin-top:9px;align-items:center}
+.rv-foot button{flex:1;padding:8px 5px;font-size:12px}
+.rv-move-label{font-size:11px;color:var(--muted);margin-top:10px}
+.rv-detail .analysis{margin-top:8px}
+.rv-detail .controls{margin:5px 0}
+.rv-detail .moves{max-height:250px}
+.rv-detail .analysis small{overflow-wrap:anywhere}
+@media(min-width:901px){body[data-view=analysis] .arena aside{max-width:470px}.rv-head h2{font-size:23px}}
+@media(max-width:900px){body[data-view=analysis] #panel{padding:16px}.rv-player strong{font-size:29px}.rv-graph .graph{height:80px}.rv-detail .controls{position:static;background:none}.rv-detail .moves{max-height:240px}}
+@media(max-width:360px){.rv-breakdown{grid-template-columns:minmax(0,1fr) 45px 45px}.rv-player{padding:9px}.rv-player strong{font-size:24px}}
 </style></head><body><header id="header"></header><main id="main"></main><nav class="glass" id="nav"></nav><dialog id="modal"></dialog><div id="toast" class="notice" role="status" hidden></div><script>
 
 const R=(function rules(){
@@ -476,7 +528,7 @@ function gradeAt(i,verified=null){
   if(d.verified&&d.sac&&competitive){grade='Brilliant';reason='sacrifice'}
   else if(d.verified&&(d.unique||d.recovered||d.converted)){grade='Great';reason=d.recovered?'recovery':d.converted?'conversion':'only'}
  }
- return {grade,reason,loss:d.loss,name:d.name,accuracy:100*Math.exp(-4*d.loss),key:['Mistake','Blunder','Miss','Inaccuracy'].includes(grade),before:d.b,played:d.played,playedPV:d.playedPV,verified:d.verified,sac:d.sac};
+ return {grade,reason,loss:d.loss,name:d.name,accuracy:100*Math.exp(-4*d.loss),key:['Mistake','Blunder','Miss','Inaccuracy'].includes(grade),before:d.b,played:d.played,playedPV:d.playedPV,verified:d.verified,sac:d.sac,ratingEligible:grade!=='Book'&&R.legal(d.g).length>1&&d.before>=.10&&d.before<=.90};
 }
 function needsVerify(i){
  let d=moveData(i);
@@ -509,20 +561,39 @@ let drop=(material(g)-material(q))*s
 p+=drop>=2?` The line starting with ${reply} costs ${drop} points of material over the next ${Math.min(4,x.playedPV.length)} plies.`:` ${colors[g.t]} can reply with ${reply}.`}
 }
 return `<h3>${badge(x?.grade)}${ply?game.names[ply-1]+' · '+(x?.grade||'Analyzing'):'Starting position'}</h3><p>${p}</p>${x?.verified?'<small>Confirmed · depth '+VERIFY_DEPTH+'</small>':''}`+(a.pv?.length?`<small>Best line · ${line(g,a.pv)}</small>`:'')+(a.alt?.pv?.length?`<small>Alternative · ${line(g,a.alt.pv,4)}</small>`:'')+(x&&b.best?`<div class="line">${btn('try','Try again','pill')}${btn('best',showBest?'Hide arrow':'Show arrow','pill')}</div>`:'')}
+// Single-game performance estimate. This is a deliberately conservative, uncalibrated
+// baseline-relative heuristic, not an Elo measurement or Chess.com's proprietary model.
+// Exclude book, forced moves and positions already overwhelmingly decided.
+let reviewTab='overview';
+function performanceEstimate(c){
+ const all=evalPos.filter((v,i)=>i%2===(c==='w'?1:0)&&v?.ratingEligible);
+ if(all.length<8)return {value:null,n:all.length};
+ const baseline=reviewRating(),observed=all.reduce((a,v)=>a+v.loss,0)/all.length;
+ const reference=.055*Math.exp(-(baseline-1400)/2000);
+ const adjustment=Math.max(-750,Math.min(750,650*Math.log((reference+.015)/(observed+.015))))*(all.length/(all.length+8));
+ return {value:Math.max(200,Math.min(3200,50*Math.round((baseline+adjustment)/50))),n:all.length};
+}
+function reviewPlayer(c,done){
+ const a=accuracy(c),r=performanceEstimate(c),name=room.names?.[c]||colors[c];
+ return `<div class="rv-player"><div class="rv-player-label">${piece(c==='w'?'K':'k')}<span title="${esc(name)}">${esc(name)}</span></div><small>Accuracy</small><strong>${done&&a!==null?a+'%':'—'}</strong><div class="rv-accuracy-track"><i style="width:${done&&a!==null?a:0}%"></i></div><small>Game rating estimate</small><strong class="rv-rating" title="${!done?'Analysis in progress':r.value===null?'Needs 8 non-book, non-forced moves in competitive positions':'Approximate single-game performance; not Elo'}">${done&&r.value!==null?'≈ '+r.value:'—'}</strong></div>`
+}
+function reviewBreakdown(){
+ return '<div class="rv-breakdown"><div class="rv-breakdown-heading">Move quality</div><div class="rv-breakdown-heading">White</div><div class="rv-breakdown-heading">Black</div>'+Object.keys(badges).map(k=>`<div class="rv-grade">${badge(k)}<span>${k}</span></div>`+[1,0].map(t=>{let list=evalPos.flatMap((r,i)=>i%2===t&&r?.grade===k?[i]:[]);return list.length?btn('go:'+list[0],list.length,'rv-count',colors[t?'w':'b']+' '+k+' moves: '+list.length):'<span class="rv-count">0</span>'}).join('')).join('')+'</div>'
+}
 function stats(){
 if(view!='analysis'||attempt||!$('panel'))return
-let n=room.moves.length,done=results.length==n+1&&!!evalPos[n],a=evalPos[ply]?.played||results[ply],x=i=>5+290*i/(n||1),y=r=>68-64*expected(r.score),points=results.map((r,i)=>x(i)+','+y(evalPos[i]?.played||r)).join(' '),key=evalPos.map((v,i)=>v?.key?i:0).filter(Boolean),p=$('panel'),scroll=p.scrollTop,open=p.querySelector('details')?.open,top=$('moves')?.scrollTop
+let n=room.moves.length,count=evalPos.filter(Boolean).length,done=count===n&&results.length===n+1,a=evalPos[ply]?.played||results[ply],x=i=>5+290*i/(n||1),y=r=>68-64*expected(r.score),points=results.map((r,i)=>x(i)+','+y(evalPos[i]?.played||r)).join(' '),key=evalPos.map((v,i)=>v?.key?i:0).filter(Boolean),p=$('panel'),scroll=p.scrollTop,open=p.querySelector('details')?.open,top=$('moves')?.scrollTop
 let openingName=evalPos.filter(v=>v?.name).at(-1)?.name
-p.innerHTML=`<div class="row"><h2>Game review</h2>${btn('export',icon('download')+' PGN','pill')}</div><p class="sub">${esc(outcome(room))}${openingName?' · '+esc(openingName):''}</p><div class="split scores">${['w','b'].map(c=>`<div><small>${colors[c]} accuracy</small><b>${accuracy(c)==null?'—':accuracy(c)+'%'}</b></div>`).join('')}</div><div class="row"><small>ChessMog estimate · ${done?'Review complete':evalPos.filter(Boolean).length+' / '+n+' moves'}</small><b class="eval">${scoreText(a)}</b></div>
-<div class="row sub"><small>Rating estimate · ${reviewRating()}</small>${btn('rating','Change','pill')}</div><svg class="graph" id="graph" viewBox="0 0 300 72" preserveAspectRatio="none"><rect width="300" height="72" fill="#27142e"/><path fill="#fbe3c9" d="M5 72 ${points?'L'+points:''} L${x(Math.max(0,results.length-1))} 72Z"/><path stroke="#bb8594" stroke-dasharray="3 3" d="M0 36H300"/><path d="M${x(ply)} 0v72" stroke="#ff774e" stroke-width="2"/>${results.map((r,i)=>`<circle cx="${x(i)}" cy="${y(evalPos[i]?.played||r)}" r="${evalPos[i]?.key?3.6:1.7}" fill="${badges[evalPos[i]?.grade]?.[0]||'#ffbb83'}"/>`).join('')}</svg>
-<div class="row controls">${['first','back','next','end'].map((k,i)=>btn(k,icon(k),'',['Start','Previous move','Next move','End'][i])).join('')}</div>
-${err?`<p>${esc(err)}</p>`+btn('analyze','Retry analysis','wide'):''}
-<div class="analysis">${insight()}</div>${key.length?`<div class="row sub">${btn('mist:-1','‹ Previous','pill')}<small>${key.length} key moves</small>${btn('mist:1','Next ›','pill')}</div>`:''}
-${moves()}<details ${open?'open':''}><summary>Move breakdown</summary><div class="row"><span>Classification</span><span>White / Black</span></div>${Object.keys(badges).map(k=>`<div class="row"><span>${badge(k)}${k}</span><b>${[1,0].map(t=>evalPos.filter((r,i)=>i%2==t&&r?.grade==k).length).join(' / ')}</b></div>`).join('')}<p class="sub">Expected score uses a rating-sensitive estimate for both sides. Critical moves are checked at depth ${VERIFY_DEPTH}; other moves use depth ${BASE_DEPTH}. Accuracy is ChessMog’s own average move-quality estimate, not CAPS2.</p><a class="link" href="https://github.com/nmrugg/stockfish.js">Stockfish 18 Lite · GPLv3</a></details>`+btn('review','All games','wide')
+let graph=`<div class="rv-graph"><div class="row"><span>Evaluation · ${ply?'Move '+Math.ceil(ply/2)+(ply%2?'w':'b'):'Start'}</span><b class="eval">${scoreText(a)}</b></div><svg class="graph" id="graph" viewBox="0 0 300 72" preserveAspectRatio="none" role="img" aria-label="Evaluation graph; select a position"><rect width="300" height="72" fill="#231431"/>${points?`<path fill="#ffe6d0" fill-opacity=".87" d="M5 72 L${points} L${x(Math.max(0,results.length-1))} 72Z"/><polyline points="${points}" fill="none" stroke="#ffbd98" stroke-width="1.6"/>`:''}<path stroke="#bda8c8" stroke-opacity=".7" stroke-dasharray="3 3" d="M0 36H300"/><path d="M${x(ply)} 0v72" stroke="#ff805c" stroke-width="2"/>${results.map((r,i)=>`<circle cx="${x(i)}" cy="${y(evalPos[i]?.played||r)}" r="${evalPos[i]?.key?3.6:1.5}" fill="${badges[evalPos[i]?.grade]?.[0]||'#ffa981'}"/>`).join('')}</svg><div class="row"><span>Start</span><span>Move ${Math.ceil(n/2)}</span></div></div>`
+let controls=`<div class="row controls">${['first','back','next','end'].map((k,i)=>btn(k,icon(k),'',['Start','Previous move','Next move','End'][i])).join('')}</div>`
+let summary=`<div class="rv-comparison">${['w','b'].map(c=>reviewPlayer(c,done)).join('')}</div>${done&&['w','b'].some(c=>performanceEstimate(c).value===null)?'<p class="rv-rating-note">Game rating requires at least 8 eligible moves per player.</p>':''}${reviewBreakdown()}${btn('guided',key.length?'Review key moves '+icon('arrow'):'Explore moves '+icon('arrow'),'cta rv-main-action')}<details class="rv-method" ${open?'open':''}><summary>How estimates work</summary><p>Game rating is a rough single-game performance estimate relative to the selected baseline (${reviewRating()}). It uses Stockfish expected-score loss, excludes book moves, forced moves and overwhelmingly decided positions, and requires at least 8 eligible moves per player. It is not calibrated to Elo or Chess.com ratings. Accuracy uses ChessMog’s own average move-quality model.</p><p>White: ${performanceEstimate('w').n} · Black: ${performanceEstimate('b').n} eligible moves. Critical moves are verified at depth ${VERIFY_DEPTH}; other moves use depth ${BASE_DEPTH}.</p><p><a class="link" href="https://github.com/nmrugg/stockfish.js">Stockfish 18 Lite · GPLv3</a></p></details>`
+let detail=`<div class="rv-detail">${controls}<div class="analysis">${insight()}</div>${key.length?`<div class="row sub">${btn('mist:-1','‹ Previous','pill')}<small>${key.length} key moves</small>${btn('mist:1','Next ›','pill')}</div>`:''}<div class="rv-move-label">Move history</div>${moves()}</div>`
+p.innerHTML=`<div class="rv-head"><h2>Game review</h2>${btn('export',icon('download')+' PGN','pill')}</div><p class="rv-outcome">${esc(outcome(room))}${openingName?' · '+esc(openingName):''}</p><div class="rv-progress"><span>${done?'Analysis complete':count+' / '+n+' moves analyzed'}</span><span class="rv-progress-track"><i style="width:${n?count/n*100:0}%"></i></span></div><div class="rv-tabs" role="group" aria-label="Review view">${btn('reviewtab:overview','Overview',chosen(reviewTab==='overview'))}${btn('reviewtab:moves','Move analysis',chosen(reviewTab==='moves'))}</div>${graph}${err?`<p>${esc(err)}</p>`+btn('analyze','Retry analysis','wide'):''}${reviewTab==='overview'?summary:detail}<div class="rv-foot">${btn('review','All games','flat')}${btn('rating','Skill baseline · '+reviewRating(),'flat')}</div>`
 $('graph').onclick=e=>jump(Math.round(((e.clientX-e.currentTarget.getBoundingClientRect().left)/e.currentTarget.clientWidth*300-5)*n/290))
-$('moves').scrollTop=top??Math.max(0,(Math.ceil(ply/2)-2)*39);p.scrollTop=scroll;draw()}
+if($('moves'))$('moves').scrollTop=top??Math.max(0,(Math.ceil(ply/2)-2)*39);p.scrollTop=scroll;draw()}
+
 async function analyze(r){
-reset('analysis');room=r;mode=r.mode||'local';flip=r.me=='b';game=R.replay(r.moves);results=[];evalPos=[];ply=0;render();let t=token
+reset('analysis');reviewTab='overview';room=r;mode=r.mode||'local';flip=r.me=='b';game=R.replay(r.moves);results=[];evalPos=[];ply=0;render();let t=token
 try{
 if(!bookReady)try{book=await (await fetch('./openings.json')).json();bookReady=true}catch{}
 for(let i=0;i<=r.moves.length;i++){
@@ -548,7 +619,7 @@ stats()
 function showRetry(){$('panel').innerHTML=`<h2>Try again</h2><p>${colors[game.states[ply].t]} to move</p>`+btn('reveal','Reveal solution','cta')+btn('return','Back to review','wide')}
 function jump(n){
 if(view!='analysis'||!Number.isFinite(n))return
-attempt=false;marks=[];sel=-1;ply=Math.max(0,Math.min(room.moves.length,n));stats();$('moves').scrollTop=Math.max(0,(Math.ceil(ply/2)-2)*39)}
+attempt=false;reviewTab='moves';marks=[];sel=-1;ply=Math.max(0,Math.min(room.moves.length,n));stats();if($('moves'))$('moves').scrollTop=Math.max(0,(Math.ceil(ply/2)-2)*39)}
 
 
 function livePanel(){
@@ -601,7 +672,9 @@ if(['home','play','review','style'].includes(k)){
 if(live&&room.stamp){if(k=='style')dialog('Customize',styleMenu());else if(k!='play')toast('Finish your game first.');return}
 return reset(k)}
 if(k=='quick'){mode=v;return reset('play')}
-if(k=='rating')return dialog('Review rating','<p>Choose an approximate skill level for both players. This changes the expected-score model and reruns the review.</p><label for="ratingValue">Estimated rating</label><select id="ratingValue" style="width:100%">'+[600,800,1000,1200,1400,1600,1800,2000,2200,2400,2600].map(n=>'<option value="'+n+'" '+(n===reviewRating()?'selected':'')+'>'+n+'</option>').join('')+'</select>'+btn('applyrating','Apply and review','cta'))
+if(k=='reviewtab'){reviewTab=v;attempt=false;return stats()}
+if(k=='guided'){let first=evalPos.findIndex(x=>x?.key);return jump(first>0?first:room.moves.length?1:0)}
+if(k=='rating')return dialog('Review skill baseline','<p>Choose an approximate usual skill level for both players. This changes the expected-score model and reruns the review. The game performance estimate is calculated separately.</p><label for="ratingValue">Usual rating (assumed)</label><select id="ratingValue" style="width:100%">'+[600,800,1000,1200,1400,1600,1800,2000,2200,2400,2600].map(n=>'<option value="'+n+'" '+(n===reviewRating()?'selected':'')+'>'+n+'</option>').join('')+'</select>'+btn('applyrating','Apply and review','cta'))
 if(k=='applyrating'){let n=Number($('ratingValue').value);$('modal').close();if(n===reviewRating())return;pref.reviewRating=n;save();if(view==='analysis'&&room)return analyze(room);return render()}
 if(k=='profile')return dialog('Player profile','<label>Display name</label><input id="username" maxlength="18" value="'+esc(pref.name)+'">'+btn('save','Save','cta'))
 if(k=='save'){pref.name=$('username').value.trim()||'Guest';$('modal').close()}
