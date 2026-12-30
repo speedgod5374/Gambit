@@ -86,7 +86,7 @@ return {legal,initial,next,notation,replay,check,opp,sq,idx}})(),$=id=>document.
 const paths={play:'M5 3l16 9-16 9z',review:'M4 20V10m8 10V4m8 16v-7',style:'M3 7h5m4 0h9M3 17h10m4 0h4M12 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0m5 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0',flip:'M3 9a9 9 0 0 1 15-4l3 3m0-6v6h-6M21 15a9 9 0 0 1-15 4l-3-3m0 6v-6h6',sound:'M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14',mute:'M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6',friend:'M3 3l4 1 13 14-2 2L4 7zM14 19l5-5M21 21l-2-2M15 9l5-5 1-1-1 4-4 4M9 15l-6 6M5 14l5 5',bot:'M5 7h14q3 0 3 3v7q0 3-3 3H5q-3 0-3-3v-7q0-3 3-3M12 7V3m-1 0h2M8 12v3m8-3v3M0 12v3m24-3v3',local:'M2 20v-2q0-5 6-5t6 5v2M12 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M16 4q6 3 0 7m1 3q5 0 5 6',arrow:'M4 12h16m-7-7 7 7-7 7',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',shuffle:'M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3',close:'M6 6l12 12M18 6 6 18',back:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',first:'M17 5l-7 7 7 7M5 5v14',end:'M7 5l7 7-7 7M19 5v14'}
 function icon(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'}
 let sets=['cburnett','merida','chessnut','pirouetti','shapes','rhosgfx'],themes={Grove:['#eeefdb','#79966f'],Ocean:['#dce9ec','#6286a0'],Walnut:['#f5dfbe','#b17e5b'],Iris:['#eee8fa','#9383b3'],Slate:['#e4e5e6','#777f89'],Rose:['#ffe6db','#be8279']}
-let pref={set:0,theme:'Grove',name:'Guest',sound:true,coords:true,...JSON.parse(localStorage.gambitPrefs||'{}')},games=JSON.parse(localStorage.gambitGames||'[]'),key=localStorage.gambitID||=crypto.randomUUID()
+let pref={set:0,theme:'Grove',name:'Guest',sound:true,coords:true,reviewRating:1400,...JSON.parse(localStorage.gambitPrefs||'{}')},games=JSON.parse(localStorage.gambitGames||'[]'),key=localStorage.gambitID||=crypto.randomUUID()
 let view='home',mode='friend',min=10,color='random',level=6,flip=false,sel=-1,room=null,game=R.replay([]),ply=0,token=0,results=[],pending=false,timer,ctx,engine,err='',polling=false
 const save=()=>localStorage.gambitPrefs=JSON.stringify(pref),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),btn=(act,label,cls='',title='')=>'<button data-act="'+act+'" class="'+cls+'" '+(title?'aria-label="'+title+'" title="'+title+'"':'')+'>'+label+'</button>',chosen=b=>b?'chosen':'',tag=(key,name)=>icon(key)+name
 function toast(s){clearTimeout(timer);$('toast').textContent=s;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,3500)}
@@ -115,12 +115,12 @@ const hero=`<svg class="sculpture" viewBox="0 0 340 300" aria-hidden="true"><def
 <g fill="url(#edge)" stroke="#ffdbb6"><rect x="89" y="216" width="153" height="13" rx="6"/><path d="M99 229H232Q234 242 249 247V261H79V247Q93 242 99 229Z"/><rect x="71" y="254" width="185" height="19" rx="9"/><rect x="68" y="270" width="191" height="8" rx="4"/></g>
 </g><g fill="#fff9d9"><path d="M61 52q1 13 12 14-11 1-12 14-1-13-12-14 11-1 12-14M279 144q1 9 9 10-8 1-9 10-1-9-9-10 8-1 9-10"/><circle cx="32" cy="216" r="4"/><circle cx="259" cy="49" r="3"/></g></svg>`
 function list(limit=40){
-return `<div class="history">${games.slice(0,limit).map((g,i)=>btn('load:'+i,`<div class="line"><span class="avatar">${piece(g.me=='b'?'k':'K')}</span><div>${esc(g.names?.[R.opp(g.me)]||'Game')}<small>${new Date(g.date).toLocaleDateString(undefined,{month:'short',day:'numeric'})} · ${g.min?g.min+' + '+(g.inc||0):'Unlimited'} · ${Math.ceil(g.moves.length/2)} moves</small></div></div><div class="${g.result[0]==g.me?'win':g.result[0]=='d'?'':'loss'}">${esc(outcome(g).split(' · ')[0])}<small>${g.accuracy?.[g.me]!=null?g.accuracy[g.me]+'% · ':''}Review ↗</small></div>`)).join('')}</div>`}
+return `<div class="history">${games.slice(0,limit).map((g,i)=>btn('load:'+i,`<div class="line"><span class="avatar">${piece(g.me=='b'?'k':'K')}</span><div>${esc(g.names?.[R.opp(g.me)]||'Game')}<small>${new Date(g.date).toLocaleDateString(undefined,{month:'short',day:'numeric'})} · ${g.min?g.min+' + '+(g.inc||0):'Unlimited'} · ${Math.ceil(g.moves.length/2)} moves</small></div></div><div class="${g.result[0]==g.me?'win':g.result[0]=='d'?'':'loss'}">${esc(outcome(g).split(' · ')[0])}<small>${g.accuracy?.[g.me]!=null?(g.reviewVersion===REVIEW_VERSION?g.accuracy[g.me]+'% · ':'Earlier review · '):''}Review ↗</small></div>`)).join('')}</div>`}
 function historyWidget(all=false){
 return `<div class="row"><h2>${all?'Game review':'Recent games'}</h2>${all?btn('import','Import PGN','pill'):btn('review','View all '+icon('next'),'flat pill')}</div>`+(games.length?list(all?40:3):`<div class="empty">${icon('history')}<div><h3>No games yet</h3><p>Finished games will appear here on this device.</p>${btn('demo','Review sample game','pill')}</div></div>`)+(all&&games.length?btn('demo','Review sample game','wide flat'):'')}
 function performanceWidget(){
-let data=games.filter(g=>g.mode!='import'&&g.accuracy?.[g.me]!=null).slice(0,10).reverse(),n=data.length
-if(!n)return `<div class="empty">${icon('rank')}<div><h3>Accuracy over time</h3><p>Review your first game to start tracking accuracy.</p>${btn('review','Game review '+icon('arrow'),'pill')}</div></div>`
+let data=games.filter(g=>g.mode!='import'&&g.reviewVersion===REVIEW_VERSION&&g.reviewRating===Number(pref.reviewRating)&&g.accuracy?.[g.me]!=null).slice(0,10).reverse(),n=data.length
+if(!n)return `<div class="empty">${icon('rank')}<div><h3>Accuracy over time</h3><p>Review a game to update your accuracy trend.</p>${btn('review','Game review '+icon('arrow'),'pill')}</div></div>`
 let vals=data.map(g=>+g.accuracy[g.me]),pts=vals.map((v,i)=>[n===1?150:10+280*i/(n-1),85-v*.78]),line=pts.map(p=>p.join(',')).join(' ')
 return `<div class="row"><div class="big" id="avg">${(vals.reduce((a,b)=>a+b,0)/n).toFixed(1)}%</div><small id="trend">Last ${n} reviewed</small></div><svg class="spark" viewBox="0 0 300 94"><defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="#ffc78a" stop-opacity=".6"/><stop offset="1" stop-color="#fa4863" stop-opacity="0"/></linearGradient></defs><path d="M10 85H290M10 46H290M10 7H290" stroke="#fff3" stroke-dasharray="3 5"/><polygon points="${pts[0][0]},90 ${line} ${pts.at(-1)[0]},90" fill="url(#area)"/><polyline points="${line}" stroke="#ffbe8e" stroke-width="3" fill="none"/>${pts.map(([x,y],i)=>`<g tabindex="0" role="button" data-act="load:${games.indexOf(data[i])}" data-point="${vals[i]}" data-date="${new Date(data[i].date).toLocaleDateString()}"><title>${vals[i]}%</title><circle cx="${x}" cy="${y}" r="4" fill="#fff0d8"/><circle cx="${x}" cy="${y}" r="12" fill="transparent"/></g>`).join('')}</svg>`}
 function home(){
@@ -140,7 +140,7 @@ a.push(g.b[R.idx(u.slice(2,4))]||(c=='w'?'p':'P'))}
 let edge=material(game.states[n])*(c=='w'?1:-1)
 return `<div class="taken">${a.sort((x,y)=>value(x)-value(y)).map(x=>piece(x)).join('')}${edge>0?'<b>+'+edge+'</b>':''}</div>`}
 function arrows(){
-let a=marks.filter(([i,j])=>i!=j),best=view=='analysis'&&!attempt&&showBest&&results[ply]?.best
+let a=marks.filter(([i,j])=>i!=j),best=view=='analysis'&&!attempt&&showBest&&reviewRoot(ply)?.best
 if(best&&best.length>=4)a.push([R.idx(best),R.idx(best.slice(2)),true])
 let pt=i=>{i=flip?63-i:i;return [i%8*100+50,(i>>3)*100+50]}
 return '<svg class="arrows" viewBox="0 0 800 800">'+a.map(([i,j,ai])=>{let [x,y]=pt(i),[X,Y]=pt(j),d=Math.hypot(X-x,Y-y)-38;return `<path transform="translate(${x} ${y}) rotate(${Math.atan2(Y-y,X-x)*180/Math.PI})" d="M0 -9H${d}V-24L${d+38} 0 ${d} 24V9H0Z" fill="${ai?'#23bd83':'#ea5d2d'}" opacity=".86"/>`}).join('')+'</svg>'}
@@ -164,12 +164,12 @@ for(let [id,c] of [['topbar',flip?'w':'b'],['bottom',flip?'b':'w']]){
 let name=room?.names[c]||(room?'Waiting for friend':id=='bottom'?pref.name:mode=='bot'?'Stockfish':mode=='local'?'Player 2':'Opponent')
 $(id).innerHTML=`<div class="person">${piece(c=='w'?'K':'k')}<div><strong>${esc(name)}</strong>${room?captured(c,ply):''}</div></div>`+(view=='analysis'?`<small>${colors[c]}</small>`:`<span id="time${c}" class="chip ${room&&g.t==c&&!room.result?'turn':''}"></span>`)
 }
-if($('meter')){$('meter').className='meter '+(flip?'reverse':'');$('meter').innerHTML=`<div style="height:${100*chance(results[ply]?.score||0)}%"></div>`}
+if($('meter')){$('meter').className='meter '+(flip?'reverse':'');$('meter').innerHTML=`<div style="height:${100*expected((evalPos[ply]?.played||results[ply])?.score||0)}%"></div>`}
 clocks()}
 function playMove(u){
 sel=-1;marks=[]
 if(attempt){
-let a=results[ply]
+let a=reviewRoot(ply)
 if(u===a.best){toast('Best move · '+san(game.states[ply],u));attempt=false;showBest=true;jump(ply)}
 else{toast('Keep looking for Stockfish’s first choice.');draw()}return}
 if(room.mode!='local'&&game.g.t!=room.me){pre=u;draw();return}
@@ -313,11 +313,11 @@ clocks();if(room.result)return
 let c=game.g.t;if(min)room.times[c]+=room.inc*1000-(Date.now()-room.stamp)
 room.stamp=Date.now();room.moves.push(u);game=R.replay(room.moves);ply++;room.result=game.result;sel=-1;marks=[];tone();archive();render();preflight();bot()}
 
-function fish(moves,depth){
+function fish(moves,depth,only=''){
 return new Promise((resolve,reject)=>{
-let alt=null,score=0,mate=0,pv=[],run=token,timeout,worker
+let alt=null,score=0,mate=0,pv=[],foundDepth=0,run=token,timeout,worker
 function fail(message='Stockfish could not start. Try again.'){clearTimeout(timeout);if(worker===engine){worker?.terminate();engine=null}reject(Error(message))}
-function search(){if(run!=token)return fail();worker.postMessage('setoption name Skill Level value '+(view=='analysis'?20:level==2?0:level==6?7:18));worker.postMessage('setoption name MultiPV value '+(view=='analysis'?2:1));worker.postMessage('position startpos'+(moves.length?' moves '+moves.join(' '):''));worker.postMessage('go depth '+depth)}
+function search(){if(run!=token)return fail();worker.postMessage('setoption name Skill Level value '+(view=='analysis'?20:level==2?0:level==6?7:18));worker.postMessage('setoption name MultiPV value '+(view=='analysis'&&!only?2:1));worker.postMessage('position startpos'+(moves.length?' moves '+moves.join(' '):''));worker.postMessage('go depth '+depth+(only?' searchmoves '+only:''))}
 let fresh=!engine
 try{worker=engine||new Worker(new URL('./engine/stockfish-18-lite-single.js',location.href));engine=worker}catch(e){return fail(e.message)}
 timeout=setTimeout(()=>fail('Stockfish timed out. Try again.'),60000)
@@ -326,10 +326,10 @@ worker.onmessage=({data})=>{
  for(let s of String(data).split('\n')){
  if(s==='uciok'){worker.postMessage('isready');continue}
  if(s==='readyok'){search();continue}
- let m=s.match(/score (cp|mate) (-?\d+)/),sign=moves.length%2?-1:1
- if(m&&s.includes('multipv 2 ')){alt={score:(m[1]=='mate'?Math.sign(+m[2])*10000:+m[2])*sign,pv:s.split(' pv ')[1]?.trim().split(' ')||[]};continue}
- if(m&&!/multipv [2-9]/.test(s)){mate=m[1]=='mate'?+m[2]*sign:0;score=m[1]=='mate'?(mate===0?0:Math.sign(mate)*10000):+m[2]*sign;pv=s.split(' pv ')[1]?.trim().split(' ')||[]}
- if(s.startsWith('bestmove')){clearTimeout(timeout);resolve({alt,score,mate,pv,best:s.split(' ')[1]})}
+ let m=s.match(/score (cp|mate) (-?\d+)/),sign=moves.length%2?-1:1,d=Number(s.match(/\bdepth (\d+)/)?.[1]||0)
+ if(m&&s.includes('multipv 2 ')){alt={score:(m[1]=='mate'?Math.sign(+m[2])*10000:+m[2])*sign,mate:m[1]=='mate'?+m[2]*sign:0,depth:d,pv:s.split(' pv ')[1]?.trim().split(' ')||[]};continue}
+ if(m&&!/multipv [2-9]/.test(s)){foundDepth=d;mate=m[1]=='mate'?+m[2]*sign:0;score=m[1]=='mate'?(mate===0?0:Math.sign(mate)*10000):+m[2]*sign;pv=s.split(' pv ')[1]?.trim().split(' ')||[]}
+ if(s.startsWith('bestmove')){clearTimeout(timeout);resolve({alt:alt?.depth===foundDepth?alt:null,score,mate,pv,depth:foundDepth,best:s.split(' ')[1]})}
  }}
 if(fresh)worker.postMessage('uci');else search()
 })}
@@ -347,53 +347,126 @@ const chance=s=>1/(1+Math.exp(-s/305)),scoreText=a=>!a?'…':a.mate?'M'+Math.abs
 function line(g,pv=[],count=5){let names=[]
 for(let u of pv.slice(0,count)){let m=R.legal(g).find(m=>m.u==u);if(!m)break;names.push(R.notation(g,m));g=R.next(g,m)}
 return names.join(' ')}
-function gradeAt(i){
-let a=results[i],b=results[i-1],g=game.states[i-1],s=i%2?1:-1,u=room.moves[i-1],best=u===b.best,loss=best?0:Math.max(0,chance(b.score*s)-chance(a.score*s)),gap=b.alt?chance(b.score*s)-chance(b.alt.score*s):0
-let grade=best?'Best':loss<.014?'Excellent':loss<.04?'Good':loss<.09?'Inaccuracy':loss<.2?'Mistake':'Blunder'
-let pos=game.states[i],j=R.idx(u.slice(2)),offer=value(pos.b[j])-value(g.b[j])
-if(best&&gap>.13&&s*a.score>=-60){
-grade='Great'
-if(gap>.21&&offer>=3&&s*a.score>=90&&!R.check(g)&&a.pv?.[0]?.slice(2,4)==u.slice(2,4)&&value(pos.b[R.idx(a.pv[0])])<value(pos.b[j])&&a.pv.length>=4){
-let q=pos
-for(let v of a.pv.slice(0,4)){let m=R.legal(q).find(t=>t.u==v);if(m)q=R.next(q,m)}
-if((material(q)-material(g))*s<=-2)grade='Brilliant'
-}}
-if(!best&&b.mate*s>0&&!(a.mate*s>0)&&a.score*s<250)grade='Miss'
-let name=book[game.names.slice(0,i).join(' ')]
-if(name&&loss<.04)grade='Book'
-return {grade,loss,name,accuracy:100*Math.exp(-4*loss),key:['Mistake','Blunder','Miss','Inaccuracy'].includes(grade)}}
+// Expected score is a rating-sensitive heuristic, not a fitted human win-rate model.
+// The loss cutoffs are published by Chess.com; special categories are ChessMog's rules.
+const REVIEW_VERSION=2,BASE_DEPTH=12,VERIFY_DEPTH=16;
+const reviewRating=()=>Math.max(600,Math.min(2600,Number(pref.reviewRating)||1400));
+function expected(cp,rating=reviewRating()){
+ if(cp>=10000)return 1;if(cp<=-10000)return 0;
+ let scale=Math.max(170,430-(rating-800)*.155);
+ return 1/(1+Math.exp(-cp/scale));
+}
+function quality(loss,exact=false){
+ if(exact)return 'Best';
+ if(loss<.02)return 'Excellent';
+ if(loss<.05)return 'Good';
+ if(loss<.10)return 'Inaccuracy';
+ if(loss<.20)return 'Mistake';
+ return 'Blunder';
+}
+function follow(g,pv,count=8){
+ let states=[g],moves=[];
+ for(let u of (pv||[]).slice(0,count)){
+  let m=R.legal(g).find(t=>t.u===u);if(!m)break;
+  moves.push({m,piece:g.b[m.i],taken:g.b[m.j]});
+  g=R.next(g,m);states.push(g);
+ }
+ return {states,moves};
+}
+// Detect a real, newly offered piece or exchange in an engine continuation.
+// Require a material deficit after the opponent captures, including a possible recapture.
+function sacrificeAt(g,u,pv){
+ const s=g.t==='w'?1:-1,first=R.legal(g).find(m=>m.u===u);
+ if(!first||first.z)return null;
+ const pos=R.next(g,first),seq=follow(pos,pv,8),baseline=material(g)*s;
+ if(!seq.moves.length)return null;
+ for(let k=0;k<Math.min(4,seq.moves.length);k+=2){
+  let x=seq.moves[k];
+  if(!x.taken||value(x.taken)<3)continue;
+  // A moved piece or a newly exposed piece can be the sacrifice.
+  let target=x.m.j;if(seq.moves.slice(0,k).some(v=>v.m.i===target||v.m.j===target))continue;
+  if(target!==first.j){if(g.b[target]!==x.taken)continue;let already=R.legal({...g,t:R.opp(g.t),ep:-1}).some(v=>v.j===target);if(already)continue;}
+  let after=seq.states[k+1],reply=seq.states[k+2];
+  let deficit=baseline-material(after)*s;
+  let retained=reply?baseline-material(reply)*s:deficit;
+  // An exchange sacrifice must still lose material after immediate recaptures.
+  if(deficit>=2&&retained>=2)return {piece:x.taken.toUpperCase(),square:R.sq(target),deficit:retained};
+ }
+ return null;
+}
+function moveData(i,verified=null){
+ const b=verified?.before||results[i-1],a=results[i],g=game.states[i-1],s=i%2?1:-1,u=room.moves[i-1];
+ let same=u===b.best,alt=b.alt?.pv?.[0]===u?b.alt:null,forced=verified?.played;
+ let played=same?b:forced||alt||a;
+ let playedPV=same?b.pv?.slice(1):forced?.pv?.slice(1)||alt?.pv?.slice(1)||a.pv||[];
+ let before=expected(b.score*s),after=expected(played.score*s),loss=same?0:Math.max(0,before-after);
+ let exact=same||!!forced&&loss===0||!!alt&&loss===0;
+ const gap=b.alt?Math.max(0,before-expected(b.alt.score*s)):0;
+ let prior=i>=2?expected((evalPos[i-1]?.before||results[i-2]).score*s):null;
+ let opponentError=prior!==null&&before-prior>=.10;
+ let rating=reviewRating(),win=.69+(rating-1400)*.000025,equalLow=.39,equalHigh=.61;
+ let close=loss<.02,unique=!!b.alt&&gap>=.12+(rating-1400)*.000025&&R.legal(g).length>1;
+ let recovered=opponentError&&prior<equalLow&&after>=equalLow&&after<=equalHigh;
+ let converted=opponentError&&prior>=equalLow&&prior<=equalHigh&&after>=win;
+ let missed=opponentError&&before>=win&&after<equalHigh&&loss>=.10;
+ let missedMate=b.mate*s>0&&!(played.mate*s>0)&&after<.82&&loss>=.10;
+ let sac=close?sacrificeAt(g,u,playedPV):null;
+ let name=book[game.names.slice(0,i).join(' ')];
+ return {b,a,g,s,u,played,playedPV,before,after,loss,exact,gap,unique,recovered,converted,missed,missedMate,sac,name,close,win,verified:!!verified};
+}
+function gradeAt(i,verified=null){
+ let d=moveData(i,verified),grade=quality(d.loss,d.exact),reason='';
+ if(d.name&&d.loss<.05){grade='Book';reason='opening'}
+ else if(d.missed||d.missedMate){grade='Miss';reason=d.missedMate?'mate':'opportunity'}
+ else if(d.close){
+  let alternate=d.b.alt?expected(d.b.alt.score*d.s):null;
+  let competitive=d.after>=.40&&alternate!==null&&alternate<.90;
+  if(d.verified&&d.sac&&competitive){grade='Brilliant';reason='sacrifice'}
+  else if(d.verified&&(d.unique||d.recovered||d.converted)){grade='Great';reason=d.recovered?'recovery':d.converted?'conversion':'only'}
+ }
+ return {grade,reason,loss:d.loss,name:d.name,accuracy:100*Math.exp(-4*d.loss),key:['Mistake','Blunder','Miss','Inaccuracy'].includes(grade),before:d.b,played:d.played,playedPV:d.playedPV,verified:d.verified,sac:d.sac};
+}
+function needsVerify(i){
+ let d=moveData(i);
+ if(d.name&&d.loss<.05)return false;
+ // Verify tactical candidates and significant errors at a deeper, common root.
+ return d.loss>=.05||d.close&&(d.unique||d.recovered||d.converted||d.sac)||d.missed||d.missedMate;
+}
 function accuracy(c){
 let all=evalPos.filter((x,i)=>x&&i%2==(c=='w'?1:0))
 return all.length?+(all.reduce((a,x)=>a+x.accuracy,0)/all.length).toFixed(1):null}
 function moves(){
 return '<div class="moves" id="moves">'+game.names.map((n,i)=>(i%2?'':'<small>'+(i/2+1)+'.</small>')+(view=='analysis'?btn('go:'+(i+1),n+badge(evalPos[i+1]?.grade),chosen(i+1==ply)):`<span>${n}</span>`)).join('')+'</div>'}
+function reviewRoot(n){return evalPos[n+1]?.before||results[n]}
 function insight(){
-let a=results[ply],b=results[ply-1],x=evalPos[ply],g=game.states[ply],s=ply%2?1:-1
-if(!a)return '<p>Analyzing this position…</p>'
+let x=evalPos[ply],a=results[ply],b=x?.before||results[ply-1],g=game.states[ply],s=ply%2?1:-1
+if(!a||ply&&!x)return '<p>Analyzing this position…</p>'
 let p=''
 if(x){
-let best=san(game.states[ply-1],b.best),reply=line(g,a.pv,1)
+let best=san(game.states[ply-1],b.best),reply=line(g,x.playedPV,1),actual=x.played
 if(x.name&&x.grade=='Book')p=esc(x.name)
-else if(x.grade=='Miss')p=best+' kept a forced mate in '+Math.abs(b.mate)+'.'
-else if(x.key)p=`${best} was stronger. The evaluation went from ${scoreText(b)} to ${scoreText(a)}.`
-else p=x.grade=='Brilliant'?'Stockfish favors the sacrifice even after the material loss.':b.best===room.moves[ply-1]?'Stockfish’s first choice.':`Stockfish preferred ${best}.`
-if(a.mate*s<0)p+=' '+colors[g.t]+' can force mate in '+Math.abs(a.mate)+'.'
+else if(x.grade=='Miss')p=x.reason=='mate'?best+' kept a forced mate in '+Math.abs(b.mate)+'.':best+' would have preserved the winning opportunity. The advantage slipped from '+scoreText(b)+' to '+scoreText(actual)+'.'
+else if(x.key)p=`${best} was stronger. The evaluation went from ${scoreText(b)} to ${scoreText(actual)}.`
+else if(x.grade=='Brilliant')p='A sound '+({N:'knight',B:'bishop',R:'rook',Q:'queen'}[x.sac?.piece]||'piece')+' sacrifice on '+x.sac.square+'. The engine confirms the compensation.';
+else if(x.grade=='Great')p=x.reason=='recovery'?'This move restores a competitive position after the opponent’s error.':x.reason=='conversion'?'This move turns the opponent’s error into a winning advantage.':'Other candidate moves significantly worsen the position.';
+else p=b.best===room.moves[ply-1]?'Stockfish’s first choice.':`Stockfish preferred ${best}.`
+if(actual.mate*s<0)p+=' '+colors[g.t]+' has a forced mate.'
 else if(reply&&x.key){let q=g
-for(let u of a.pv.slice(0,4)){let m=R.legal(q).find(t=>t.u==u);if(!m)break;q=R.next(q,m)}
+for(let u of x.playedPV.slice(0,4)){let m=R.legal(q).find(t=>t.u==u);if(!m)break;q=R.next(q,m)}
 let drop=(material(g)-material(q))*s
-p+=drop>=2?` The line starting with ${reply} costs ${drop} points of material over the next ${Math.min(4,a.pv.length)} plies.`:` ${colors[g.t]} can reply with ${reply}.`}
+p+=drop>=2?` The line starting with ${reply} costs ${drop} points of material over the next ${Math.min(4,x.playedPV.length)} plies.`:` ${colors[g.t]} can reply with ${reply}.`}
 }
-return `<h3>${badge(x?.grade)}${ply?game.names[ply-1]+' · '+x.grade:'Starting position'}</h3><p>${p}</p>`+(a.pv?.length?`<small>Best line · ${line(g,a.pv)}</small>`:'')+(a.alt?.pv?.length?`<small>Alternative · ${line(g,a.alt.pv,4)}</small>`:'')+(x&&b.best?`<div class="line">${btn('try','Try again','pill')}${btn('best',showBest?'Hide arrow':'Show arrow','pill')}</div>`:'')}
+return `<h3>${badge(x?.grade)}${ply?game.names[ply-1]+' · '+(x?.grade||'Analyzing'):'Starting position'}</h3><p>${p}</p>${x?.verified?'<small>Confirmed · depth '+VERIFY_DEPTH+'</small>':''}`+(a.pv?.length?`<small>Best line · ${line(g,a.pv)}</small>`:'')+(a.alt?.pv?.length?`<small>Alternative · ${line(g,a.alt.pv,4)}</small>`:'')+(x&&b.best?`<div class="line">${btn('try','Try again','pill')}${btn('best',showBest?'Hide arrow':'Show arrow','pill')}</div>`:'')}
 function stats(){
 if(view!='analysis'||attempt||!$('panel'))return
-let n=room.moves.length,done=results.length==n+1,a=results[ply],x=i=>5+290*i/(n||1),y=r=>68-64*chance(r.score),points=results.map((r,i)=>x(i)+','+y(r)).join(' '),key=evalPos.map((v,i)=>v?.key?i:0).filter(Boolean),p=$('panel'),scroll=p.scrollTop,open=p.querySelector('details')?.open,top=$('moves')?.scrollTop
+let n=room.moves.length,done=results.length==n+1&&!!evalPos[n],a=evalPos[ply]?.played||results[ply],x=i=>5+290*i/(n||1),y=r=>68-64*expected(r.score),points=results.map((r,i)=>x(i)+','+y(evalPos[i]?.played||r)).join(' '),key=evalPos.map((v,i)=>v?.key?i:0).filter(Boolean),p=$('panel'),scroll=p.scrollTop,open=p.querySelector('details')?.open,top=$('moves')?.scrollTop
 let openingName=evalPos.filter(v=>v?.name).at(-1)?.name
-p.innerHTML=`<div class="row"><h2>Game review</h2>${btn('export',icon('download')+' PGN','pill')}</div><p class="sub">${esc(outcome(room))}${openingName?' · '+esc(openingName):''}</p><div class="split scores">${['w','b'].map(c=>`<div><small>${colors[c]} accuracy</small><b>${accuracy(c)==null?'—':accuracy(c)+'%'}</b></div>`).join('')}</div><div class="row"><small>ChessMog estimate · ${done?'Depth 12':results.length+' / '+(n+1)+' positions'}</small><b class="eval">${scoreText(a)}</b></div>
-<svg class="graph" id="graph" viewBox="0 0 300 72" preserveAspectRatio="none"><rect width="300" height="72" fill="#27142e"/><path fill="#fbe3c9" d="M5 72 ${points?'L'+points:''} L${x(Math.max(0,results.length-1))} 72Z"/><path stroke="#bb8594" stroke-dasharray="3 3" d="M0 36H300"/><path d="M${x(ply)} 0v72" stroke="#ff774e" stroke-width="2"/>${results.map((r,i)=>`<circle cx="${x(i)}" cy="${y(r)}" r="${evalPos[i]?.key?3.6:1.7}" fill="${badges[evalPos[i]?.grade]?.[0]||'#ffbb83'}"/>`).join('')}</svg>
+p.innerHTML=`<div class="row"><h2>Game review</h2>${btn('export',icon('download')+' PGN','pill')}</div><p class="sub">${esc(outcome(room))}${openingName?' · '+esc(openingName):''}</p><div class="split scores">${['w','b'].map(c=>`<div><small>${colors[c]} accuracy</small><b>${accuracy(c)==null?'—':accuracy(c)+'%'}</b></div>`).join('')}</div><div class="row"><small>ChessMog estimate · ${done?'Review complete':evalPos.filter(Boolean).length+' / '+n+' moves'}</small><b class="eval">${scoreText(a)}</b></div>
+<div class="row sub"><small>Rating estimate · ${reviewRating()}</small>${btn('rating','Change','pill')}</div><svg class="graph" id="graph" viewBox="0 0 300 72" preserveAspectRatio="none"><rect width="300" height="72" fill="#27142e"/><path fill="#fbe3c9" d="M5 72 ${points?'L'+points:''} L${x(Math.max(0,results.length-1))} 72Z"/><path stroke="#bb8594" stroke-dasharray="3 3" d="M0 36H300"/><path d="M${x(ply)} 0v72" stroke="#ff774e" stroke-width="2"/>${results.map((r,i)=>`<circle cx="${x(i)}" cy="${y(evalPos[i]?.played||r)}" r="${evalPos[i]?.key?3.6:1.7}" fill="${badges[evalPos[i]?.grade]?.[0]||'#ffbb83'}"/>`).join('')}</svg>
 <div class="row controls">${['first','back','next','end'].map((k,i)=>btn(k,icon(k),'',['Start','Previous move','Next move','End'][i])).join('')}</div>
 ${err?`<p>${esc(err)}</p>`+btn('analyze','Retry analysis','wide'):''}
 <div class="analysis">${insight()}</div>${key.length?`<div class="row sub">${btn('mist:-1','‹ Previous','pill')}<small>${key.length} key moves</small>${btn('mist:1','Next ›','pill')}</div>`:''}
-${moves()}<details ${open?'open':''}><summary>Move breakdown</summary><div class="row"><span>Classification</span><span>White / Black</span></div>${Object.keys(badges).map(k=>`<div class="row"><span>${badge(k)}${k}</span><b>${[1,0].map(t=>evalPos.filter((r,i)=>i%2==t&&r?.grade==k).length).join(' / ')}</b></div>`).join('')}<p class="sub">ChessMog estimates accuracy from average move quality using changes in Stockfish’s evaluation, converted to win chances. Scores are provisional during analysis. These are independent estimates, not Chess.com scores.</p><a class="link" href="https://github.com/nmrugg/stockfish.js">Stockfish 18 Lite · GPLv3</a></details>`+btn('review','All games','wide')
+${moves()}<details ${open?'open':''}><summary>Move breakdown</summary><div class="row"><span>Classification</span><span>White / Black</span></div>${Object.keys(badges).map(k=>`<div class="row"><span>${badge(k)}${k}</span><b>${[1,0].map(t=>evalPos.filter((r,i)=>i%2==t&&r?.grade==k).length).join(' / ')}</b></div>`).join('')}<p class="sub">Expected score uses a rating-sensitive estimate for both sides. Critical moves are checked at depth ${VERIFY_DEPTH}; other moves use depth ${BASE_DEPTH}. Accuracy is ChessMog’s own average move-quality estimate, not CAPS2.</p><a class="link" href="https://github.com/nmrugg/stockfish.js">Stockfish 18 Lite · GPLv3</a></details>`+btn('review','All games','wide')
 $('graph').onclick=e=>jump(Math.round(((e.clientX-e.currentTarget.getBoundingClientRect().left)/e.currentTarget.clientWidth*300-5)*n/290))
 $('moves').scrollTop=top??Math.max(0,(Math.ceil(ply/2)-2)*39);p.scrollTop=scroll;draw()}
 async function analyze(r){
@@ -403,9 +476,21 @@ if(!bookReady)try{book=await (await fetch('./openings.json')).json();bookReady=t
 for(let i=0;i<=r.moves.length;i++){
 if(t!==token)return
 let end=i==r.moves.length&&game.result
-let a=end?{score:end[0]=='d'?0:end[0]=='w'?10000:-10000}:await fish(r.moves.slice(0,i),12)
-if(t!==token)return;results.push(a);if(i)evalPos[i]=gradeAt(i)
-if(i===r.moves.length){let saved=games.find(g=>g.id==r.id);if(saved){saved.accuracy={w:accuracy('w'),b:accuracy('b')};localStorage.gambitGames=JSON.stringify(games)}}
+let a=end?{score:end[0]=='d'?0:end[0]=='w'?10000:-10000}:await fish(r.moves.slice(0,i),BASE_DEPTH)
+if(t!==token)return;results.push(a);stats();
+if(i){
+ let verified=null;
+ if(needsVerify(i)){
+  let prefix=r.moves.slice(0,i-1),u=r.moves[i-1],before=await fish(prefix,VERIFY_DEPTH);
+  if(t!==token)return;
+  let played=before.best===u?before:before.alt?.pv?.[0]===u?before.alt:await fish(prefix,VERIFY_DEPTH,u);
+  if(t!==token)return;
+  if(played.pv?.[0]!==u&&played.best!==u)throw Error('Engine could not verify the played move. Retry analysis.');
+  verified={before,played};
+ }
+ evalPos[i]=gradeAt(i,verified);
+}
+if(i===r.moves.length){let saved=games.find(g=>g.id==r.id);if(saved){saved.accuracy={w:accuracy('w'),b:accuracy('b')};saved.reviewVersion=REVIEW_VERSION;saved.reviewRating=reviewRating();localStorage.gambitGames=JSON.stringify(games)}}
 stats()
 }}catch(e){if(t==token){err=e.message;stats()}}}
 function showRetry(){$('panel').innerHTML=`<h2>Try again</h2><p>${colors[game.states[ply].t]} to move</p>`+btn('reveal','Reveal solution','cta')+btn('return','Back to review','wide')}
@@ -462,6 +547,8 @@ if(['home','play','review','style'].includes(k)){
 if(live&&room.stamp){if(k=='style')dialog('Customize',styleMenu());else if(k!='play')toast('Finish your game first.');return}
 return reset(k)}
 if(k=='quick'){mode=v;return reset('play')}
+if(k=='rating')return dialog('Review rating','<p>Choose an approximate skill level for both players. This changes the expected-score model and reruns the review.</p><label for="ratingValue">Estimated rating</label><select id="ratingValue" style="width:100%">'+[600,800,1000,1200,1400,1600,1800,2000,2200,2400,2600].map(n=>'<option value="'+n+'" '+(n===reviewRating()?'selected':'')+'>'+n+'</option>').join('')+'</select>'+btn('applyrating','Apply and review','cta'))
+if(k=='applyrating'){let n=Number($('ratingValue').value);$('modal').close();if(n===reviewRating())return;pref.reviewRating=n;save();if(view==='analysis'&&room)return analyze(room);return render()}
 if(k=='profile')return dialog('Player profile','<label>Display name</label><input id="username" maxlength="18" value="'+esc(pref.name)+'">'+btn('save','Save','cta'))
 if(k=='save'){pref.name=$('username').value.trim()||'Guest';$('modal').close()}
 if(k=='close')return $('modal').close()
@@ -503,7 +590,7 @@ if(k=='load')return analyze(games[+v])
 if(k=='demo')return analyze({sample:true,moves:'e2e4 e7e5 f1c4 b8c6 d1h5 g8f6 h5f7'.split(' '),result:'w checkmate',names:{w:'White',b:'Black'},min:0,times:{w:0,b:0}})
 if(k=='mist'){let keys=evalPos.map((x,i)=>x?.key?i:0).filter(Boolean);if(!keys.length)return;if(+v<0)keys.reverse();return jump(keys.find(i=>(i-ply)*v>0)??keys[0])}
 if(k=='best'){showBest=!showBest;return stats()}
-if(k=='try'){if(!results[ply-1]?.best||ply<1)return;attempt=true;ply--;sel=-1;marks=[];pen=false;draw();showRetry();return}
+if(k=='try'){if(ply<1||!reviewRoot(ply-1)?.best)return;attempt=true;ply--;sel=-1;marks=[];pen=false;draw();showRetry();return}
 if(k=='reveal'){showBest=true;return jump(ply)}
 if(k=='return')return jump(ply+1)
 if(['first','back','next','end','go'].includes(k))return jump(({first:0,back:ply-1,next:ply+1,end:room.moves.length,go:+v})[k])
